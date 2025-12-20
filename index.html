@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瀚宇海睿研究所 · 巨著库</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky"></div>
+  <header class="app-bar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <div class="logo-wave"></div>
+        <div class="logo-stars"></div>
+      </div>
+      <div>
+        <h1>瀚宇海睿研究所</h1>
+        <p>私人巨著云 · 安全阅读中心</p>
+      </div>
+    </div>
+    <div class="user-chip" id="userChip">
+      <span id="userName">未登录</span>
+      <button id="logoutBtn" class="ghost" type="button">退出</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card wide" id="authCard">
+      <div class="card-header">
+        <h2>账号登录</h2>
+        <p>仅限内部人员使用，支持中国大陆手机号注册</p>
+      </div>
+      <div class="card-body auth-grid">
+        <form id="loginForm" class="panel">
+          <label>用户名
+            <input type="text" id="loginUsername" placeholder="请输入用户名" required />
+          </label>
+          <label>密码
+            <input type="password" id="loginPassword" placeholder="请输入密码" required />
+          </label>
+          <button type="submit" class="primary">登录</button>
+          <p class="hint">管理员默认账号：hyhr / 666888</p>
+        </form>
+        <form id="registerForm" class="panel">
+          <h3>手机号注册（+86）</h3>
+          <label>手机号
+            <input type="tel" id="regPhone" placeholder="+86 1XXXXXXXXXX" pattern="^(\+?86)?1[3-9]\d{9}$" required />
+          </label>
+          <label>用户名
+            <input type="text" id="regUsername" placeholder="创建用户名" required />
+          </label>
+          <label>密码
+            <input type="password" id="regPassword" placeholder="设置密码" required />
+          </label>
+          <button type="submit" class="glass">注册</button>
+          <p class="hint">仅允许 +86 开头的中国大陆号码注册。</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="dashboard" hidden>
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">总后台</p>
+          <h2>账户与内容管理</h2>
+        </div>
+        <div class="tag" id="roleTag">访客</div>
+      </div>
+      <div class="card-body dashboard-grid">
+        <div class="panel">
+          <h3>账户管理</h3>
+          <ul id="userList" class="pill-list"></ul>
+        </div>
+        <div class="panel">
+          <h3>上传中心（仅管理员）</h3>
+          <form id="uploadForm">
+            <label>选择 HTML 文件
+              <input type="file" id="htmlFile" accept="text/html,.html,.htm" />
+            </label>
+            <label>关联 JS 文件（可选）
+              <input type="file" id="jsFile" accept="application/javascript,.js" />
+            </label>
+            <label>标题
+              <input type="text" id="workTitle" placeholder="请输入巨著标题" />
+            </label>
+            <label>作者 / 来源
+              <input type="text" id="workAuthor" placeholder="作者、出版社或来源" />
+            </label>
+            <label>分类标签
+              <input type="text" id="workTags" placeholder="例如：科技, 战略, 运营" />
+            </label>
+            <button type="submit" class="primary">上传并入库</button>
+            <p class="hint">支持逐本添加，不会覆盖历史巨著。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="card wide" id="library" hidden>
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">巨著库</p>
+          <h2>导入、阅读、整合</h2>
+          <p class="sub">像 Calibre 一样管理文件：支持独立 HTML、JS 组合，保留封面与元素结构。</p>
+        </div>
+        <div class="filters">
+          <input type="search" id="searchInput" placeholder="搜索标题、作者或标签" />
+          <select id="sortSelect">
+            <option value="recent">按最新</option>
+            <option value="title">按标题</option>
+            <option value="author">按作者</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body works-grid" id="worksGrid"></div>
+    </section>
+
+    <section class="card" id="previewCard" hidden>
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">阅读视图</p>
+          <h2 id="previewTitle">未选择巨著</h2>
+          <p id="previewMeta" class="sub"></p>
+        </div>
+        <button class="ghost" id="closePreview" type="button">关闭预览</button>
+      </div>
+      <div class="card-body preview-body">
+        <article id="previewContent" class="preview-pane" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+
+  <template id="workCardTemplate">
+    <article class="work-card">
+      <div class="work-meta">
+        <p class="eyebrow"><span data-field="author"></span></p>
+        <h3 data-field="title"></h3>
+        <p class="tag-row" data-field="tags"></p>
+      </div>
+      <div class="work-actions">
+        <button class="glass" data-action="preview">阅读</button>
+        <button class="ghost" data-action="download">下载</button>
+      </div>
+      <p class="hint" data-field="updated"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
